@@ -1,0 +1,28 @@
+# ===========================
+# LifeMap — .gitignore
+# ===========================
+
+# ── Secrets (NEVER commit these) ──
+.env
+.env.*
+js/config.js
+
+# ── Dependencies ──
+node_modules/
+package-lock.json
+
+# ── Build output ──
+dist/
+build/
+.cache/
+
+# ── Editor / OS files ──
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+*.suo
+*.user
+
+# ── Logs ──
+*.log
+npm-debug.log*

@@ -1,0 +1,122 @@
+/* ============================================
+   LifeMap — Chart Styles
+   ============================================ */
+
+.chart-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 250px;
+}
+
+.chart-wrapper canvas {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: var(--radius-md);
+}
+
+.chart-wrapper--square {
+    aspect-ratio: 1;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.chart-wrapper--wide {
+    aspect-ratio: 2.5 / 1;
+}
+
+.chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--sp-4);
+}
+
+.chart-title {
+    font-size: var(--fs-base);
+    font-weight: var(--fw-semibold);
+}
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-4);
+    justify-content: center;
+    margin-top: var(--sp-4);
+}
+
+.chart-legend__item {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--fs-xs);
+    color: var(--text-secondary);
+}
+
+.chart-legend__color {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+}
+
+/* ── Chart Tooltip ── */
+.chart-tooltip {
+    position: absolute;
+    padding: var(--sp-2) var(--sp-3);
+    background: var(--bg-secondary);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    color: var(--text-primary);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--duration-fast);
+    box-shadow: var(--glass-shadow);
+    z-index: var(--z-tooltip);
+    white-space: nowrap;
+}
+
+.chart-tooltip.visible {
+    opacity: 1;
+}
+
+/* ── Heatmap ── */
+.heatmap-grid {
+    display: grid;
+    gap: 3px;
+    padding: var(--sp-2);
+}
+
+.heatmap-cell {
+    border-radius: var(--radius-sm);
+    aspect-ratio: 1;
+    transition: all var(--duration-fast);
+    cursor: pointer;
+    position: relative;
+}
+
+.heatmap-cell:hover {
+    transform: scale(1.1);
+    z-index: 1;
+}
+
+.heatmap-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--sp-2);
+    font-size: var(--fs-xs);
+    color: var(--text-tertiary);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .chart-wrapper {
+        aspect-ratio: 4 / 3;
+        min-height: 200px;
+    }
+
+    .chart-wrapper--square {
+        max-width: 100%;
+    }
+}
